@@ -82,7 +82,7 @@ export function FathomApp() {
               );
             })}
           </nav>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">No login · 3 modules</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Demo mode · 3 modules</p>
         </div>
       </header>
 
@@ -92,7 +92,7 @@ export function FathomApp() {
             Discovery call in. Guarded architecture out.
           </h1>
           <p className="mt-3 text-sm leading-6 text-muted sm:text-base">
-            Ingests a Fathom discovery call into a fixed-margin statement of work, Supabase RLS schema, and n8n workflow. On the build side, an AST gate blocks agent PRs whenever a public export is dropped or a catch block changes error propagation.
+            Demo mode uses checked-in discovery examples. Ingests a Fathom discovery call into a fixed-margin statement of work, Supabase RLS schema, and n8n workflow. On the build side, an AST gate blocks agent PRs whenever a public export is dropped or a catch block changes error propagation.
           </p>
         </section>
 

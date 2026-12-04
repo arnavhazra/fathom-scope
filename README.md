@@ -1,36 +1,66 @@
 # FathomScope
 
-Discovery-scope compiler and public-contract guard for client automation work, pairing artifact generation with independent verification and export-drift checks.
+Discovery-call compilation for fixed-margin software scope, with independent artifact verification and export regression control.
 
-## Run
+![FathomScope control desk](docs/assets/hero.png)
+
+## Run locally in under 2 minutes
 
 ```bash
 npm ci
 npm run dev
 ```
 
-## Test
+Open http://localhost:3000. No API keys or login are required. The app runs in deterministic demo mode with checked-in discovery and contract scenarios.
+
+## Verify
 
 ```bash
-npm run check
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run smoke
 ```
 
-## Reproducible numbers
+`npm test` executes `scripts/self-check.ts`. The suite covers fixed-margin compilation, gate verification, 2 removed public exports, and 3 mutated catch sites across the checked-in scenarios.
 
-- `51%` fixture gross margin: `npm run check`
-- `2` removed public exports blocked: `npm run check`
-- `3` mutated catch sites blocked: `npm run check`
+## Why this exists
 
+Discovery calls often become implementation work before scope, schema, margin, or public API impact is verified. FathomScope keeps compilation separate from independent acceptance checks so a polished artifact cannot carry an unverified contract forward.
 
----
+The repository does not connect to live Fathom, Supabase, n8n, or GitHub accounts. Its scope is the deterministic compiler and verification layer.
 
-# FathomScope & ExportGuard
+## System architecture
 
-White-label desk. A Fathom discovery call compiles into a fixed-margin statement of work, Supabase SQL with row-level security, and an n8n workflow. A separate verifier checks agent artifacts. A public-export diff blocks a pull request when an agent deletes a symbol other people's plugins still import, or when catch-site error behavior changes.
+```mermaid
+flowchart LR
+  Call[Discovery call] --> Compiler[Scope compiler]
+  Compiler --> SOW[SOW and margin]
+  Compiler --> SQL[Supabase SQL]
+  Compiler --> DAG[n8n workflow]
+  Compiler --> Tasks[Implementation tasks]
+  Tasks --> Gates[Independent gates]
+  Source[Public API source] --> Diff[Export diff guard]
+  Diff --> Decision[Blocked or accepted]
+```
 
-No login. Three stages on `/`.
+See `docs/ARCHITECTURE.md` and `docs/adr/` for boundaries and tradeoffs.
 
-- `POST /api/scope/compile` — pain points, integrations, constraints, scope traps, SOW, SQL, n8n DAG, swarm tasks
-- `POST /api/swarm/verify` — schema AST, live HMAC oracle, public export contract
-- `POST /api/guard/diff` — TypeScript-subset AST diff of `export function`, `export const`, `export type`, `export interface`, plus try/catch signatures
-- `GET /api/health` — `{ "status": "ok", "service": "fathom-scope", "modules": 3 }`
+## Configuration
+
+| Variable | Required | Default | Purpose |
+|---|---:|---|---|
+| `FATHOM_ALLOWED_ORIGINS` | No | empty | Comma-separated origins allowed to call JSON endpoints. Empty means same-origin browser use only. |
+| `SMOKE_PORT` | No | `3201` | Port used by `npm run smoke`. |
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `lib/` | Compiler, verifiers, SQL parsing, presets, and export diff logic |
+| `app/api/` | Thin JSON route handlers |
+| `components/` | Three-stage scope and contract desk |
+| `scripts/self-check.ts` | Deterministic verification suite |
+| `scripts/smoke.mjs` | Boot-and-route smoke check |
+| `docs/` | Architecture notes, ADRs, and visual proof |
